@@ -2,18 +2,24 @@ name: Test Suite
 
 on: push
 
+permissions:
+  contents: read
+
 jobs:
   run-tests:
     runs-on: ubuntu-latest
+    # The coverage badge is committed back to the branch, so this job needs write access.
+    permissions:
+      contents: write
     if: "!contains(github.event.head_commit.message, '[Update coverage badge, skip ci]')"
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ secrets.LIFEMD_OPS_BOT_PAT }}
+          persist-credentials: false
 
       # Set PHP version
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.1'
 
@@ -35,7 +41,7 @@ jobs:
 
       # Add coverage badge
       - name: phpunit-coverage-badge
-        uses: timkrase/phpunit-coverage-badge@v1.2.0
+        uses: timkrase/phpunit-coverage-badge@29e63a46fd2b558fadefaa1699c6aa5892bd5791 # v1.2.0
         with:
           push_badge: true
           repo_token: ${{ secrets.GITHUB_TOKEN }}
