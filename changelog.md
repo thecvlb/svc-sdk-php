@@ -7,6 +7,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Changed
 ### Fixed
 - Declare AuthService's optional `$connect` as `?callable`, so PHP 8.4 and later don't report an implicitly nullable parameter
+- Stop calling `curl_close()` in `AuthService::makeCurlRequest()`: it has done nothing since PHP 8.0 and PHP 8.5 deprecates it
 
 ## [2.9.0] - 2026-02-13
 ### Changed
