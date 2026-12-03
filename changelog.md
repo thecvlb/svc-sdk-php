@@ -6,6 +6,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Added
 ### Changed
 ### Fixed
+- Declare AuthService's optional `$connect` as `?callable`, so PHP 8.4 and later don't report an implicitly nullable parameter
 
 ## [2.9.0] - 2026-02-13
 ### Changed
