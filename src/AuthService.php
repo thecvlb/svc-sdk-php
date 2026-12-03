@@ -177,7 +177,7 @@ class AuthService
         curl_setopt($ch, CURLOPT_FOLLOWLOCATION, 1);
         $response = curl_exec($ch);
 
-        curl_close($ch);
+        unset($ch);
 
         return is_bool($response) ? '' : $response;
     }
