@@ -43,10 +43,10 @@ class AuthService
     /**
      * @param Redis $redis
      * @param array{client_id: string, client_secret: string} $credentials
-     * @param callable $connect
+     * @param ?callable $connect
      * @throws \RedisException
      */
-    public function __construct(Redis $redis, array $credentials, callable $connect = null)
+    public function __construct(Redis $redis, array $credentials, ?callable $connect = null)
     {
         $this->endpoint = $this->auth_endpoints[$_ENV['APP_ENV']] ?? $this->auth_endpoints['development'];
         $this->credentials = $credentials;
@@ -177,7 +177,7 @@ class AuthService
         curl_setopt($ch, CURLOPT_FOLLOWLOCATION, 1);
         $response = curl_exec($ch);
 
-        curl_close($ch);
+        unset($ch);
 
         return is_bool($response) ? '' : $response;
     }
